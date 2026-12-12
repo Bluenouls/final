@@ -1,4 +1,4 @@
-require('dotenv').config(); 
+require('dotenv').config();
 // express 모듈
 const express = require('express');
 // path 모듈
@@ -31,9 +31,9 @@ app.use(session({
     }
 }));
 
-app.get('/', (req,res) => { 
-    res.redirect(req.session.userid ? '/board/list' : '/users/login'); 
-}); 
+app.get('/', (req,res) => {
+    res.redirect(req.session.userid ? '/board/list' : '/users/login');
+});
 // 라우터 미들웨어 등록
 app.use('/users', require('./routes/userRoutes'));
 app.use('/board', require('./routes/boardRoutes'));

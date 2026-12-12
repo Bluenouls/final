@@ -17,8 +17,8 @@ router.route('/reg')
     let dbConn = require('../db/dbConnect');
     //사용자 존재 여부 조회
     try{
-        let sql = `select * from user where userid=?`; 
-        let [rows] = await dbConn.query(sql, [userid]); 
+        let sql = `select * from user where userid='${userid}'`;
+        let [rows] = await dbConn.query(sql);
         if(rows.length > 0) {
             console.error('중복 아이디');
             return res.render('register_res', {error: true, msg: '이미 사용중인 아이디 입니다.'});
@@ -32,8 +32,8 @@ router.route('/reg')
     }
     // 사용자 추가
     try{
-        let sql = `insert into user values(?, PASSWORD(?), ?, ?, NOW())`; 
-        let [results] = await dbConn.query(sql, [userid, passwd, name, email]); 
+        let sql = `insert into user values('${userid}', PASSWORD('${passwd}'), '${name}', '${email}', NOW())`;
+        let [results] = await dbConn.query(sql);
         console.log('사용자 등록 성공:', results);
         return res.render('register_res', {error: false, name: name});
     } catch(err) {
@@ -59,8 +59,8 @@ router.route('/login')
     let dbConn = require('../db/dbConnect');
     //사용자 존재 여부 조회
     try{
-        let sql = `select * from user where userid=? and passwd=password(?)`; 
-        let [rows] = await dbConn.query(sql, [userid, passwd]); 
+        let sql = `select * from user where userid='${userid}' and passwd=password('${passwd}')`;
+        let [rows] = await dbConn.query(sql);
         if(rows.length == 0) {
             console.error('로그인 실패');
             return res.render('login_res', {error: true, msg: '아이디 또는 비밀번호가 일치하지 않습니다.'});
@@ -68,7 +68,7 @@ router.route('/login')
         // 로그인 성공
         let name = rows[0].name; //name 값을 불러올 수 있음
         // 세션에 사용자 정보 저장
-        req.session.userid = rows[0].userid; 
+        req.session.userid = rows[0].userid;
         req.session.name = name;
         return res.render('login_res', {error: false, name: name});
     } catch(err){
@@ -87,8 +87,8 @@ router.route('/info')
     }
     return res.status(200).send(`사용자 정보 : ${userid} / ${name}`);
 })
-router.route('/logout') 
-.get((req, res)=>{ 
-    req.session.destroy(()=> res.redirect('/users/login')); 
-}); 
+router.route('/logout')
+.get((req, res)=>{
+    req.session.destroy(()=> res.redirect('/users/login'));
+});
 module.exports = router;
