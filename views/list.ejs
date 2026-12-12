@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
-    <link rel="stylesheet" href="/css/style.css"> <!-- // [기말과제 추가] -->
+    <link rel="stylesheet" href="/css/style.css"> 
 </head>
 <body>
     <h1>게시판</h1>
-    <p class="nav"><%= userid %>님 <a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></p> <!-- // [기말과제 추가] -->
-    <form action="/board/list" method="get"> <!-- // [기말과제 추가] -->
-        <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 또는 내용"> <!-- // [기말과제 추가] -->
-        <input type="submit" value="검색"> <a href="/board/list">[전체보기]</a> <!-- // [기말과제 추가] -->
-    </form> <!-- // [기말과제 추가] -->
-    <% if (keyword && rows.length === 0) { // [기말과제 추가] %>
-        <p>검색 결과가 없습니다.</p> <!-- // [기말과제 추가] -->
-    <% } // [기말과제 추가] %>
+    <p class="nav"><%= userid %>님 <a href="/board/write">[글쓰기]</a> <a href="/users/logout">[로그아웃]</a></p> 
+    <form action="/board/list" method="get"> 
+        <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 또는 내용"> 
+        <input type="submit" value="검색"> <a href="/board/list">[전체보기]</a> 
+    </form> 
+    <% if (keyword && rows.length === 0) {  %>
+        <p>검색 결과가 없습니다.</p> 
+    <% }  %>
     <table>
         <tr>
             <th>번호</th>
@@ -24,32 +24,32 @@
             <th>작성일</th>
             <th>조회</th>
         </tr>
-        <% for (let i = 0; i < rows.length; i++) { // [기말과제 추가]
+        <% for (let i = 0; i < rows.length; i++) { 
             let row = rows[i];
          %>
         <tr>
             <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>"><%= row.title %></a></td> <!-- // [기말과제 추가] -->
+            <td><a href="/board/view/<%= row.idx %>?page=<%= page %>&keyword=<%= encodeURIComponent(keyword) %>"><%= row.title %></a></td> 
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
         <% } %>
     </table>
     <%
-        let prev = Number(page)-1; // [기말과제 추가]
-        let next = Number(page)+1; // [기말과제 추가]
-    %> <!-- // [기말과제 추가] -->
+        let prev = Number(page)-1; 
+        let next = Number(page)+1; 
+    %> 
     <table>
         <tr>
             <td width="33%">    
                 <% if (prev >= 0) { %>
-                <a href="/board/list/<%= prev %>?keyword=<%= encodeURIComponent(keyword) %>">[이전]</a> <!-- // [기말과제 추가] -->
+                <a href="/board/list/<%= prev %>?keyword=<%= encodeURIComponent(keyword) %>">[이전]</a> 
                 <% } %>
             </td>
             <td width="33%">
                 <% if (next < totalPage) { %>
-                <a href="/board/list/<%= next %>?keyword=<%= encodeURIComponent(keyword) %>">[다음]</a> <!-- // [기말과제 추가] -->
+                <a href="/board/list/<%= next %>?keyword=<%= encodeURIComponent(keyword) %>">[다음]</a> 
                 <% } %>
             </td>
         </tr>

@@ -1,11 +1,64 @@
-body { max-width: 760px; margin: 40px auto; padding: 24px; font-family: system-ui, sans-serif; background: #f4f6fb; color: #222; } /* [기말과제 추가] */
-h1 { border-bottom: 3px solid #3b5bdb; padding-bottom: 8px; } /* [기말과제 추가] */
-table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 12px; } /* [기말과제 추가] */
-th, td { padding: 10px; border-bottom: 1px solid #dde1ea; text-align: left; overflow-wrap: anywhere; } /* [기말과제 추가] */
-th { background: #3b5bdb; color: #fff; } /* [기말과제 추가] */
-input[type=text], input[type=password], textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #bbb; border-radius: 6px; font: inherit; } /* [기말과제 추가] */
-input[type=submit], input[type=reset], button { padding: 8px 16px; margin-right: 6px; border: 0; border-radius: 6px; background: #3b5bdb; color: #fff; cursor: pointer; } /* [기말과제 추가] */
-input[type=reset], button[type=button] { background: #868e96; } /* [기말과제 추가] */
-a { color: #3b5bdb; text-decoration: none; } /* [기말과제 추가] */
-a:hover { text-decoration: underline; } /* [기말과제 추가] */
-.nav { text-align: right; } /* [기말과제 추가] */
+body {
+  width: 750px;
+  margin: 30px auto;
+  font-family: 'Malgun Gothic', sans-serif;
+  background-color: white;
+  color: blue;
+}
+
+h1 {
+  border-bottom: 2px solid blue;
+  padding-bottom: 8px;
+}
+
+.nav {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 15px;
+}
+
+th, td {
+  border: 1px solid blue;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: blue;
+  color: white;
+}
+
+input[type="text"], input[type="password"], textarea {
+  width: 98%;
+  padding: 6px;
+  border: 1px solid blue;
+  color: blue;
+  background-color: white;
+}
+
+input[type="submit"], input[type="reset"], button {
+  padding: 6px 12px;
+  margin-right: 5px;
+  background-color: blue;
+  color: white;
+  border: 1px solid blue;
+  cursor: pointer;
+}
+
+input[type="reset"], button[type="button"] {
+  background-color: white;
+  color: blue;
+}
+
+a {
+  color: blue;
+}
+
+a:hover {
+  text-decoration: none;
+}

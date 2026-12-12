@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글쓰기</title>
-    <link rel="stylesheet" href="/css/style.css"> <!-- // [기말과제 추가] -->
+    <link rel="stylesheet" href="/css/style.css"> 
 </head>
 <body>
     <h1>글쓰기</h1>
@@ -12,7 +12,7 @@
         <table>
             <tr>
                 <td>작성자</td>
-                <td><%= userid %></td> <!-- // [기말과제 추가] -->
+                <td><%= userid %></td> 
             </tr>
             <tr>
                 <td>제목 :</td>
@@ -22,14 +22,9 @@
                 <td>내용 : </td>
                 <td><textarea name="content" rows='10' cols='30' required></textarea></td>
             </tr>
-            <!-- // [기말과제 추가] 글에 저장하지 않는 email 칸 주석 처리
+
             <tr>
-                <td>email</td>
-                <td><input type = "text" name = "email" placeholder="email주소 입력" required></td>
-            </tr>
-            // [기말과제 추가] -->
-            <tr>
-                <td colspan="2"><input type="reset" value="초기화"><input type="submit" value="글등록"> <a href="/board/list">[글목록]</a></td> <!-- // [기말과제 추가] -->
+                <td colspan="2"><input type="reset" value="초기화"><input type="submit" value="글등록"> <a href="/board/list">[글목록]</a></td> 
             </tr>
         </table>
     </form>
